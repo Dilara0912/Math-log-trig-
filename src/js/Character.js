@@ -18,9 +18,33 @@ export default class Character {
         this.name = name;
         this.type = type;
         this.health = 100;
-        this.level = 1;
-        this.attack = attack;
-        this.defence = defence;
+        this.level = 1;//уровень персонажа
+        this.attack = attack;//атака
+        this.defence = defence;//защита
+    }
+
+    levelUp(){
+        if(this.health > 0){ 
+            this.level += 1;
+            this.attack = Math.floor(this.attack * 1.2);
+            this.defence = Math.floor(this.defence * 1.2);
+            this.health = 100;
+        } else {
+            throw new Error('нельзя повысить левел умершего');
+        }
+    }
+
+    damage(points){
+        if(this.health > 0){
+           this.health -= points * (1 - this.defence / 100); // Вычитаем урон из здоровья
+        } 
+        if(this.health < 0){ // Гарантируем, что здоровье не станет меньше 0
+           this.health = 0; 
+        }         
     }
 }
 
+// const char = new Character('Ann', 'Bowman', 10, 50);
+// console.log(char);
+// char.damage(200);
+// console.log(char);

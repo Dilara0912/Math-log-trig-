@@ -16,4 +16,44 @@ test('type should match to known types', () => {
     expect(() => new Character('Anton', 'unknown', 10, 10)).toThrow('type не соотвествует ни одному типу');    
 });
 
+test('levelUp should increase level, attack, defence, health', () => {
+    const char = new Character('Ann', 'Bowman', 10, 50);
+    char.levelUp();
 
+    expect(char.level).toBe(2);
+    expect(char.attack).toBe(12);
+    expect(char.defence).toBe(60);
+    expect(char.health).toBe(100);
+});
+
+test('levelUp should throw error if health = 0', () => {
+    const char = new Character('Ann', 'Bowman', 10, 50);
+    char.health = 0;
+
+    expect(() => char.levelUp()).toThrow('нельзя повысить левел умершего');
+});
+
+test('damage should decrease health', () => {
+    const char = new Character('Ann', 'Bowman', 10, 50);
+    char.damage(20);
+
+    expect(char.health).toBe(90);
+});
+
+test('damage should not decrease health if health < 0', () => {
+    const char = new Character('Ann', 'Bowman', 10, 0);    // defence = 0
+    char.damage(150);// Большой урон
+
+    expect(char.health).toBe(0);// После урона здоровье должно быть 0, а не отрицательным -50
+});
+
+test('damage should do nothing when health = 0', () => {
+    const char = new Character('Ann', 'Bowman', 10, 50);
+    char.health = 0;
+
+    char.damage(100);
+
+    expect(char.health).toBe(0);
+});
+
+ 
